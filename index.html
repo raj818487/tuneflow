@@ -527,6 +527,7 @@ function getYT() {
     window.onYouTubeIframeAPIReady = ok;
     document.head.append(el('script', { src: 'https://www.youtube.com/iframe_api', onerror: () => { ytP = null; fail(); } }));
   }).then(() => new Promise(ok => new YT.Player('yt', {
+    host: 'https://www.youtube-nocookie.com', // privacy-enhanced mode: no tracking cookies
     playerVars: { playsinline: 1 },
     events: { onReady: e => ok(yt = e.target), onStateChange: onYT, onError: e => isYT(cur) &&
       failed([101, 150].includes(e.data) ? 'The owner blocks playback outside YouTube' : `YouTube error ${e.data}`) },
