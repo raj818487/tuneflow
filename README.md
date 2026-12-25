@@ -1,14 +1,14 @@
-# TuneFlow 🎧
+# TuneFlow
 
 Your personal music player: paste a YouTube link or add music files from your phone, build playlists, and listen with a clean, Spotify-style dark interface.
 
-**▶ Live app: https://raj818487.github.io/tuneflow/**
+**Live app: https://raj818487.github.io/tuneflow/**
 
 No sign-up, no server. Playlists and music files stay on your own device.
 
 ## Features
 
-- **Add songs fast:** paste a YouTube or direct audio link (it's added as soon as you paste), tap 📁 to add music files from your phone, or share a link from the YouTube app to TuneFlow (when installed).
+- **Add songs fast:** paste a YouTube or direct audio link (it's added as soon as you paste), tap **Files** to add music files from your phone, or share a link from the YouTube app to TuneFlow (when installed).
 - **Playlists:** create, rename, delete, reorder, and copy songs between playlists; duplicates are blocked.
 - **Playback:** shuffle (every song once per round), repeat playlist / one song, auto-play next, and resume where you left off.
 - **Full-screen player** with big artwork or video and large controls; the phone's back button closes it.
@@ -21,15 +21,15 @@ No sign-up, no server. Playlists and music files stay on your own device.
 
 | Source | Screen off / locked |
 | --- | --- |
-| 📁 Music files from your phone | ✅ Plays |
-| Direct audio links (mp3, m4a…) | ✅ Plays |
-| YouTube in **Brave** with *Settings → Media → Background video playback* on | ✅ Plays |
-| YouTube in other browsers | ❌ YouTube pauses; the app keeps the screen awake and skips YouTube songs while the screen is off |
+| Music files from your phone | Plays |
+| Direct audio links (mp3, m4a…) | Plays |
+| YouTube in **Brave** with *Settings → Media → Background video playback* on | Plays |
+| YouTube in other browsers | YouTube pauses; the app keeps the screen awake and skips YouTube songs while the screen is off |
 
 ## Install on Android
 
 1. Open the [live app](https://raj818487.github.io/tuneflow/) in **Brave** (or Chrome).
-2. Menu ⋮ → **Install app** (or tap **⤓ Install app** in TuneFlow).
+2. Menu ⋮ → **Install app** (or tap **Install app** in TuneFlow).
 3. For YouTube with the screen off, turn on Brave → Settings → Media → **Background video playback**.
 
 ## Run locally

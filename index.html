@@ -9,7 +9,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#0b0b0f;--card:#16161d;--hi:#262630;--fg:#f4f4f7;--mut:#9b9bab;--acc:#8b5cf6;--acc2:#ec4899;--ok:#4ade80;--grad:linear-gradient(90deg,var(--acc),var(--acc2));color-scheme:dark}
+:root{--bg:#0b0b0f;--card:#16161d;--hi:#262630;--fg:#f4f4f7;--mut:#9b9bab;--acc:#8b5cf6;--acc2:#d946ef;--ok:#4ade80;--grad:linear-gradient(90deg,var(--acc),var(--acc2));color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 body{margin:0;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);overflow:hidden;color:var(--fg);background:var(--bg);
@@ -24,6 +24,13 @@ button:active,.btn:active{transform:scale(.94)}
 .on{color:var(--acc)!important;position:relative}
 .on::after{content:"";position:absolute;bottom:.15em;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--acc)}
 .pill{border-radius:999px;font-weight:600}
+.i{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:is(#playBtn,#playPl,#prev,#next) .i{fill:currentColor}
+.field .i{color:var(--mut)}
+.bg .i{width:.95em;height:.95em;vertical-align:-.15em;margin-right:.2em}
+.th .i,.cover .i{width:45%;height:45%;color:#fff}
+#ytLink .i{width:1em;height:1em;vertical-align:-.15em}
+.tip>.i{color:var(--acc)}
 .primary{background:var(--grad);color:#fff}
 small{display:block;color:var(--mut);font-size:.8rem}
 b,small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -61,7 +68,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 .cover{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:linear-gradient(135deg,#4c2a8f,#9d2a6a);place-items:center;color:#fff}
 .cover img{width:100%;height:100%;object-fit:cover;display:block}
 .cover.one{grid-template-columns:1fr}
-.cover>span{grid-column:1/-1;font-size:1.3em}
+.cover>span{grid-column:1/-1;width:100%;height:100%;display:grid;place-items:center}
 
 /* playlist header */
 .plHead{display:flex;gap:1.2rem;align-items:flex-end;padding:1.4rem 0 1rem}
@@ -83,7 +90,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 .th{width:48px;height:48px;object-fit:cover;border-radius:8px;background:linear-gradient(135deg,#3b2a6b,#5b2148);display:grid;place-items:center;font-size:1.2rem}
 #songs li.empty{display:block;cursor:default;background:none}
 .empty{text-align:center;color:var(--mut);padding:3rem 1rem;line-height:1.7}
-.empty div{font-size:2.8rem}
+.empty div .i{width:3rem;height:3rem;color:var(--acc)}
 .eq{display:inline-flex;gap:2px;align-items:flex-end;height:.75em;margin-right:.45em}
 .eq i{width:3px;height:100%;background:var(--acc);border-radius:1px;transform-origin:bottom;transform:scaleY(.35)}
 .playing .eq i{animation:eq .8s ease-in-out infinite alternate}
@@ -93,7 +100,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 /* song menu */
 #menu{inset:auto;margin:0;border:1px solid var(--hi);background:var(--card);color:var(--fg);border-radius:14px;padding:.4rem;min-width:230px;max-width:90vw;box-shadow:0 12px 40px #000a}
 #menu::backdrop{background:#0006}
-#menu button{display:flex;justify-content:flex-start;width:100%;background:none;padding:.75em .9em;border-radius:8px}
+#menu button{display:flex;justify-content:flex-start;gap:.75em;width:100%;background:none;padding:.75em .9em;border-radius:8px}
 #menu button:hover{background:var(--hi)}
 #menu .danger{color:#f87171}
 #menuTitle{padding:.5em .9em;font-weight:600;border-bottom:1px solid var(--hi);margin-bottom:.3rem}
@@ -169,21 +176,47 @@ body.full #ytLink{display:block;grid-area:link;text-align:center;font-size:.8rem
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 5.5v13a1 1 0 0 1-1.55.83L7 13a1.2 1.2 0 0 1 0-2l9.45-6.33A1 1 0 0 1 18 5.5Z"/><path d="M5 5v14"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M6 5.5v13a1 1 0 0 0 1.55.83L17 13a1.2 1.2 0 0 0 0-2L7.55 4.67A1 1 0 0 0 6 5.5Z"/><path d="M19 5v14"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.97a4 4 0 0 0 3.3-1.7l5.46-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.97a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+<symbol id="i-repeat-1" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11 10h1v4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6"/><path d="M9 13h6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+<symbol id="i-list-plus" viewBox="0 0 24 24"><path d="M11 12H3"/><path d="M16 6H3"/><path d="M16 18H3"/><path d="M18 9v6"/><path d="M21 12h-6"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</defs></svg>
 <header>
   <div class="logo"><img src="icon.svg" alt=""><span>TuneFlow</span></div>
   <form id="add">
-    <label class="field"><span aria-hidden="true">🔗</span>
+    <label class="field"><svg class="i"><use href="#i-link"/></svg>
       <input id="url" inputmode="url" autocomplete="off" placeholder="Paste a YouTube or audio link…" aria-label="Song link"></label>
-    <button class="pill primary">＋<span>Add</span></button>
-    <label class="btn pill" id="fileBtn" title="Add music files from this device">📁<span>Files</span>
+    <button class="pill primary"><svg class="i"><use href="#i-plus"/></svg><span>Add</span></button>
+    <label class="btn pill" id="fileBtn" title="Add music files from this device"><svg class="i"><use href="#i-folder"/></svg><span>Files</span>
       <input type="file" id="files" accept="audio/*" multiple hidden></label>
   </form>
-  <button class="pill" id="installBtn" hidden>⤓ Install app</button>
+  <button class="pill" id="installBtn" hidden><svg class="i"><use href="#i-download"/></svg>Install app</button>
 </header>
 
 <main>
   <aside>
-    <div class="label"><span>Your library</span><button class="icon" id="newPl" title="New playlist">＋</button></div>
+    <div class="label"><span>Your library</span><button class="icon" id="newPl" title="New playlist"><svg class="i"><use href="#i-plus"/></svg></button></div>
     <ul id="playlists"></ul>
     <div class="tools">
       <button id="export">Export</button>
@@ -198,46 +231,46 @@ body.full #ytLink{display:block;grid-area:link;text-align:center;font-size:.8rem
         <h2 id="plName"></h2>
         <small id="plMeta"></small>
         <div class="plBtns">
-          <button class="primary" id="playPl" title="Play">▶︎</button>
-          <button class="icon" id="shufPl" title="Shuffle play">⇄</button>
-          <button class="icon" id="renPl" title="Rename playlist">✎</button>
-          <button class="icon" id="delPl" title="Delete playlist">🗑︎</button>
+          <button class="primary" id="playPl" title="Play"><svg class="i"><use href="#i-play"/></svg></button>
+          <button class="icon" id="shufPl" title="Shuffle play"><svg class="i"><use href="#i-shuffle"/></svg></button>
+          <button class="icon" id="renPl" title="Rename playlist"><svg class="i"><use href="#i-edit"/></svg></button>
+          <button class="icon" id="delPl" title="Delete playlist"><svg class="i"><use href="#i-trash"/></svg></button>
         </div>
       </div>
     </div>
     <div class="tip" id="tip" hidden>
-      <span>💡 For YouTube with the screen off, open TuneFlow in <b style="display:inline">Brave</b> and turn on Settings → Media → Background video playback.</span>
-      <button class="icon" id="tipOff" title="Dismiss">✕</button>
+      <svg class="i"><use href="#i-info"/></svg><span>For YouTube with the screen off, open TuneFlow in <b style="display:inline">Brave</b> and turn on Settings → Media → Background video playback.</span>
+      <button class="icon" id="tipOff" title="Dismiss"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
     <ol id="songs"></ol>
   </section>
 </main>
 
 <footer id="player">
-  <div class="fullHead"><button class="icon" id="collapse" title="Close player">⌄</button><small id="fromPl"></small></div>
+  <div class="fullHead"><button class="icon" id="collapse" title="Close player"><svg class="i"><use href="#i-down"/></svg></button><small id="fromPl"></small></div>
   <div id="media">
     <img id="art" src="icon.svg" alt="">
     <div id="ytbox" hidden><div id="yt"></div></div>
   </div>
   <div class="now" id="nowBtn" tabindex="0" title="Open player"><b id="title">Nothing playing</b><small id="sub">Pick a song to start</small></div>
   <div class="ctl">
-    <button class="icon" id="shuf" title="Shuffle">⇄</button>
-    <button class="icon" id="prev" title="Previous">⏮︎</button>
-    <button id="playBtn" title="Play / pause">▶︎</button>
-    <button class="icon" id="next" title="Next">⏭︎</button>
-    <button class="icon" id="rep" title="Repeat: off">↻</button>
+    <button class="icon" id="shuf" title="Shuffle"><svg class="i"><use href="#i-shuffle"/></svg></button>
+    <button class="icon" id="prev" title="Previous"><svg class="i"><use href="#i-prev"/></svg></button>
+    <button id="playBtn" title="Play / pause"><svg class="i"><use href="#i-play"/></svg></button>
+    <button class="icon" id="next" title="Next"><svg class="i"><use href="#i-next"/></svg></button>
+    <button class="icon" id="rep" title="Repeat: off"><svg class="i"><use href="#i-repeat"/></svg></button>
   </div>
   <div class="seek"><span id="t">0:00</span><input type="range" id="seek" min="0" max="0" step="1" value="0" aria-label="Seek"><span id="d">0:00</span></div>
-  <a id="ytLink" target="_blank" rel="noopener">Open in YouTube ↗</a>
+  <a id="ytLink" target="_blank" rel="noopener">Open in YouTube <svg class="i"><use href="#i-external"/></svg></a>
   <audio id="audio" preload="metadata"></audio>
 </footer>
 
 <div id="menu" popover>
   <div id="menuTitle"></div>
-  <button data-a="up">↑ Move up</button>
-  <button data-a="down">↓ Move down</button>
+  <button data-a="up"><svg class="i"><use href="#i-up"/></svg>Move up</button>
+  <button data-a="down"><svg class="i"><use href="#i-arrow-down"/></svg>Move down</button>
   <div id="menuPls"></div>
-  <button data-a="rm" class="danger">✕ Remove from playlist</button>
+  <button data-a="rm" class="danger"><svg class="i"><use href="#i-trash"/></svg>Remove from playlist</button>
 </div>
 <div id="toast" role="status"></div>
 
@@ -246,7 +279,9 @@ import { toSong, pickNext, validBackup, niceTitle } from './core.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const btn = (text, title, fn) => el('button', { className: 'icon', textContent: text, title, onclick: e => { e.stopPropagation(); fn(e.currentTarget); } });
+const SVG = 'http://www.w3.org/2000/svg';
+const ico = n => { const s = document.createElementNS(SVG, 'svg'), u = document.createElementNS(SVG, 'use'); s.setAttribute('class', 'i'); u.setAttribute('href', '#i-' + n); s.append(u); return s; };
+const btn = (icon, title, fn) => el('button', { className: 'icon', title, onclick: e => { e.stopPropagation(); fn(e.currentTarget); } }, ico(icon));
 const uid = () => crypto.randomUUID?.() ?? Date.now().toString(36) + Math.random().toString(36).slice(2);
 const fmt = t => `${t / 60 | 0}:${String(t % 60 | 0).padStart(2, '0')}`;
 const MS = 'mediaSession' in navigator ? navigator.mediaSession : null;
@@ -295,7 +330,7 @@ function cover(node, pl) { // 2×2 mosaic of the first thumbnails, or a gradient
   const th = [...new Set(pl.songs.map(s => s.thumb).filter(Boolean))].slice(0, 4);
   const pick = th.length >= 4 ? th : th.slice(0, 1);
   node.className = node.className.replace(/\s*one/, '') + (pick.length === 1 ? ' one' : '');
-  node.replaceChildren(...(pick.length ? pick.map(src => el('img', { src, alt: '', loading: 'lazy' })) : [el('span', {}, '♪')]));
+  node.replaceChildren(...(pick.length ? pick.map(src => el('img', { src, alt: '', loading: 'lazy' })) : [el('span', {}, ico('music'))]));
   return node;
 }
 function render() {
@@ -305,7 +340,7 @@ function render() {
     onclick: () => { db.view = p.id; save(); render(); },
     onkeydown: e => e.key === 'Enter' && e.target.click(),
   }, cover(el('div', { className: 'cover mini' }), p), el('div', {}, el('b', {}, p.name), el('small', {}, `${p.songs.length} songs`)))),
-    el('li', { className: 'newChip', tabIndex: 0, onclick: newPlaylist, onkeydown: e => e.key === 'Enter' && newPlaylist() }, '＋ New'));
+    el('li', { className: 'newChip', tabIndex: 0, onclick: newPlaylist, onkeydown: e => e.key === 'Enter' && newPlaylist() }, ico('plus'), 'New'));
   cover($('#cover'), v);
   $('#plName').textContent = v.name;
   const bg = v.songs.filter(playsInBg).length;
@@ -319,13 +354,13 @@ function render() {
       onkeydown: e => e.key === 'Enter' && e.target === e.currentTarget && play(v.id, s.id),
     },
       el('span', { className: 'n' }, String(i + 1)),
-      s.thumb ? el('img', { className: 'th', src: s.thumb, alt: '', loading: 'lazy' }) : el('div', { className: 'th' }, '♪'),
+      s.thumb ? el('img', { className: 'th', src: s.thumb, alt: '', loading: 'lazy' }) : el('div', { className: 'th' }, ico('music')),
       el('div', {}, el('b', { title: s.title }, ...(now ? [eq()] : []), n.title),
-        el('small', {}, n.artist, ...(playsInBg(s) ? [' · ', el('span', { className: 'bg' }, '● screen off')] : [' · YouTube']))),
-      btn('⋯', 'More options', b => openMenu(b, v, i)));
+        el('small', {}, n.artist, ...(playsInBg(s) ? [' · ', el('span', { className: 'bg' }, ico('moon'), 'screen off')] : [' · YouTube']))),
+      btn('more', 'More options', b => openMenu(b, v, i)));
   }));
-  if (!v.songs.length) $('#songs').append(el('li', { className: 'empty' }, el('div', {}, '🎧'),
-    el('b', {}, 'This playlist is empty'), 'Paste a YouTube link above, or tap 📁 to add music from your phone.'));
+  if (!v.songs.length) $('#songs').append(el('li', { className: 'empty' }, el('div', {}, ico('headphones')),
+    el('b', {}, 'This playlist is empty'), 'Paste a YouTube link above, or tap Files to add music from your phone.'));
 }
 
 function showNow() {
@@ -348,7 +383,7 @@ function showNow() {
 function setPlaying(v) {
   playing = v;
   document.body.classList.toggle('playing', v);
-  $('#playBtn').textContent = v ? '⏸︎' : '▶︎';
+  $('#playBtn use').setAttribute('href', v ? '#i-pause' : '#i-play');
   if (MS) MS.playbackState = v ? 'playing' : 'paused';
   keepAwake(v && !playsInBg(cur));
 }
@@ -366,7 +401,7 @@ function ctlState() {
   $('#shuf').classList.toggle('on', db.shuffle);
   $('#shufPl').classList.toggle('on', db.shuffle);
   $('#rep').classList.toggle('on', db.repeat !== 'off');
-  $('#rep').textContent = db.repeat === 'one' ? '↻¹' : '↻';
+  $('#rep use').setAttribute('href', db.repeat === 'one' ? '#i-repeat-1' : '#i-repeat');
   $('#rep').title = 'Repeat: ' + db.repeat;
 }
 
@@ -378,7 +413,7 @@ function openMenu(anchor, pl, i) {
   const s = pl.songs[i];
   $('#menuTitle').textContent = names(s).title;
   $('#menuPls').replaceChildren(...db.playlists.filter(p => p !== pl).map(p =>
-    el('button', { onclick: () => { copyTo(s, p); menu.hidePopover(); } }, `＋ Add to ${p.name}`)));
+    el('button', { onclick: () => { copyTo(s, p); menu.hidePopover(); } }, ico('list-plus'), `Add to ${p.name}`)));
   menu.showPopover();
   const r = anchor.getBoundingClientRect(), m = menu.getBoundingClientRect();
   menu.style.left = Math.max(8, Math.min(r.right - m.width, innerWidth - m.width - 8)) + 'px';
